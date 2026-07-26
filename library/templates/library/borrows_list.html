@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}
+borrows_list
+{% endblock title %}
+{% block bgcolor %}
+#DD8492
+{% endblock bgcolor %}
+{% block content %}
+    {% for bor in bors %}
+    <a href="{% url "borrow_details" bor.id %}"><h1>{{bor.id}}</h1></a>
+    {% endfor %}
+{% endblock content %}

@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}details{% endblock title %}
+{% block content %}
+    <a href="{% url "members_list" %}"class="btn btn-info">Goback</a>
+    <a href=""class="btn btn-danger">delete</a>
+    <a href=""class="btn btn-success">updete</a>
+    <h1>{{mrb.id}}</h1>
+    <h2>{{mrb.m_name}}</h2>
+    <h3>{{mrb.m_family}}</h3>
+    <small>{{mrb.phone_number}}</small>
+{% endblock content %}
+{% block bgcolor %}
+#B47780
+{% endblock bgcolor %}

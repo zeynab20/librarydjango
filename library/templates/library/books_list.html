@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}
+books_list
+{% endblock title %}
+{% block bgcolor %}
+#be4355
+{% endblock bgcolor %}
+{% block content %}
+    {% for bk in bks %}
+        <a href="{% url "book_details" bk.id %}"><h1>{{bk.id}}</h1></a>
+            <hr>
+    {% endfor %}
+{% endblock content %}

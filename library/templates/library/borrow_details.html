@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}details{% endblock title %}
+{% block content %}
+    <a href="{% url "borrows_list" %}"class="btn btn-info">Goback</a>
+    <a href=""class="btn btn-danger">delete</a>
+    <a href=""class="btn btn-success">updete</a>
+    <h1>{{bor.id}}</h1>
+    <h2>{{bor.member_name}}</h2>
+    <h3>{{bor.title_book}}</h3>
+    <h3>{{bor.borrow_date}}</h3>
+    <h3>{{bor.return.date}}</h3>
+    <hr>
+{% endblock content %}
+{% block bgcolor %}
+#B47780
+{% endblock bgcolor %}
