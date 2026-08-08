@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block content %}
+    {% if messages %}
+        {% for message in  messages%}
+            <p>{{message}}</p>
+        {% endfor %}
+    {% endif %}
+
+    <form action="" method="post">
+        {% csrf_token %}
+        {{f.as_p}}
+        <input type="submit">
+    </form>
+{% endblock content %}

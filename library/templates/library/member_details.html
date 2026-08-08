@@ -1,14 +1,26 @@
 {% extends "base.html" %}
-{% block title %}details{% endblock title %}
+{% block title %}{% endblock title %}
 {% block content %}
-    <a href="{% url "members_list" %}"class="btn btn-info">Goback</a>
-    <a href=""class="btn btn-danger">delete</a>
-    <a href=""class="btn btn-success">updete</a>
-    <h1>{{mrb.id}}</h1>
-    <h2>{{mrb.m_name}}</h2>
-    <h3>{{mrb.m_family}}</h3>
-    <small>{{mrb.phone_number}}</small>
+    <a href="{% url "members_list" %}"class="btn btn-primary">Goback</a>
+    <a onclick="ConfirmDelete()" class="btn btn-danger">Delete</a>
+    <a onclick="confirmDelete()" class="btn btn-secondary">Update</a>
+<script>
+function ConfirmDelete(){
+    var r=confirm('آیا اطمینان دارید میخواهید این فیلد را پاک کنید؟')
+    if (r==true){
+        window.location.href='{% url "member_delete" mrb.id %}'
+    }
+}
+
+function confirmDelete(){
+    var r=confirm('آیااطمینان دارید میخواهید این فیلد را بروز کنید؟')
+    if (r==true){
+        window.location.href='{% url "member_update"  mrb.id%}'
+    }
+}
+</script>
+<h1>{{mrb.id}}</h1>
+<h2>{{mrb.m_name}}</h2>
+<h3>{{mrb.m_family}}</h3>
+<h3>{{mrb.phone_number}}</h3>
 {% endblock content %}
-{% block bgcolor %}
-#B47780
-{% endblock bgcolor %}

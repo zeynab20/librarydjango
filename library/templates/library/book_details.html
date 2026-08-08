@@ -1,13 +1,25 @@
 {% extends "base.html" %}
-{% block title %}details{% endblock title %}
+{% block title %}{% endblock title %}
 {% block content %}
-    <a href="{% url "books_list" %}"class="btn btn-info">Goback</a>
-    <a href=""class="btn btn-danger">delete</a>
-    <a href=""class="btn btn-success">updete</a>
-    <h1>{{bk.id}}</h1>
-    <h2>{{bk.title}}</h2>
-    <h3>{{bk.author}}</h3>
+    <a href="{% url "books_list" %}"class="btn btn-primary">Goback</a>
+    <a onclick="ConfirmDelete()" class="btn btn-danger">Delete</a>
+    <a onclick="confirmDelete()" class="btn btn-secondary">Update</a>
+<script>
+function ConfirmDelete(){
+    var r=confirm('آیا اطمینان دارید میخواهید این فیلد را پاک کنید؟')
+    if (r==true){
+        window.location.href='{% url "book_delete" bk.id %}'
+    }
+}
+
+function confirmDelete(){
+    var r=confirm('آیااطمینان دارید میخواهید این فیلد را بروز کنید؟')
+    if (r==true){
+        window.location.href='{% url "book_update"  bk.id%}'
+    }
+}
+</script>
+<h1>{{bk.id}}</h1>
+<h2>{{bk.title}}</h2>
+<h3>{{bk.author}}</h3>
 {% endblock content %}
-{% block bgcolor %}
-#F4ACB7
-{% endblock bgcolor %}

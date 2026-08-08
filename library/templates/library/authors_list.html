@@ -2,12 +2,18 @@
 {% block title %}
 authors_list
 {% endblock title %}
-{% block bgcolor %}
-#8e575f
-{% endblock bgcolor %}
 {% block content %}
+
+    {% if messages %}
+        {% for message in  messages%}
+            <p>{{message}}</p>
+        {% endfor %}
+    {% endif %}
+
     {% for au in aus %}
         <a href="{% url "author_details" au.id %}"><h1>{{au.id}}</h1></a>
             <hr>
+<div>
     {% endfor %}
+</div>
 {% endblock content %}

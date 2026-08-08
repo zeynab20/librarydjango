@@ -2,11 +2,16 @@
 {% block title %}
 members_list
 {% endblock title %}
-{% block bgcolor %}
-#ff7488
-{% endblock bgcolor %}
 {% block content %}
+    {% if messages %}
+        {% for message in  messages%}
+            <p>{{message}}</p>
+        {% endfor %}
+    {% endif %}
     {% for mrb in mrbs %}
-        <a href="{% url "member_details" mrb.id%}"><h1>{{mrb.id}}</h1></a>
+        <a href="{% url "member_details" mrb.id %}"><h1>{{mrb.id}}</h1></a>
+            <hr>
+<div>
     {% endfor %}
+</div>
 {% endblock content %}

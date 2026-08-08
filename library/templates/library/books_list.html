@@ -2,12 +2,16 @@
 {% block title %}
 books_list
 {% endblock title %}
-{% block bgcolor %}
-#be4355
-{% endblock bgcolor %}
 {% block content %}
+    {% if messages %}
+        {% for message in  messages%}
+            <p>{{message}}</p>
+        {% endfor %}
+    {% endif %}
     {% for bk in bks %}
         <a href="{% url "book_details" bk.id %}"><h1>{{bk.id}}</h1></a>
             <hr>
+<div>
     {% endfor %}
+</div>
 {% endblock content %}
